@@ -15,7 +15,7 @@ export default function Contact() {
   return (
     <footer
       id="contact"
-      className="relative w-full text-white pt-14 md:pt-20 pb-8"
+      className="relative w-full text-white pt-14 md:pt-20 pb-8 cv-auto"
     >
       {/* Ambient Radial Glow */}
       <div
@@ -49,6 +49,9 @@ export default function Contact() {
               Memory.
             </span>
           </h2>
+          <p className="mt-4 font-sans text-[11px] sm:text-xs text-gray-400 uppercase tracking-[0.2em]">
+            Based in Kandy &bull; Performing Island-Wide Across Sri Lanka
+          </p>
         </div>
 
         {/* Two-Column Mirrored Grid */}

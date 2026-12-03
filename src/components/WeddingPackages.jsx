@@ -8,7 +8,7 @@ const highlights = [
   "Ceremony & Reception Sets",
   "Full Live Band Lineup",
   "Soundgear & Lighting Option",
-  "Island-Wide Coverage",
+  "Kandy, Colombo & Island-Wide",
 ];
 
 export default function WeddingPackages() {
@@ -40,9 +40,9 @@ export default function WeddingPackages() {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="font-sans text-gray-300 font-light text-sm sm:text-base leading-relaxed max-w-xl mb-8"
         >
-          Our wedding packages are thoughtfully curated to match your love story. From intimate
-          ceremonies to grand celebrations, discover how we bring your vision to life with soulful
-          live music and timeless elegance.
+          As one of the most sought-after wedding bands in Kandy and Sri Lanka, our wedding packages
+          are thoughtfully curated to match your love story — from intimate ceremonies to grand
+          receptions filled with soulful live music and timeless elegance.
         </m.p>
 
         {/* Key Offering Highlights */}

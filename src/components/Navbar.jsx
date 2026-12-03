@@ -51,9 +51,11 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // 2. IntersectionObserver Scroll Spy (eliminates forced synchronous layout reads on scroll)
+  // 2. IntersectionObserver Scroll Spy (auto-disconnects MutationObserver once all sections mount)
   useEffect(() => {
-    const observed = new Set();
+    const observedReal = new Set();
+    const observedAll = new Set();
+    let mutationObserver = null;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -69,30 +71,48 @@ export default function Navbar() {
     const observeSections = () => {
       for (const link of navLinks) {
         const el = document.querySelector(link.href);
-        if (el && !observed.has(el)) {
+        if (el && !observedAll.has(el)) {
           observer.observe(el);
-          observed.add(el);
+          observedAll.add(el);
+          if (el.tagName === "SECTION" || el.tagName === "FOOTER") {
+            observedReal.add(link.href);
+          }
         }
+      }
+
+      if (observedReal.size === navLinks.length && mutationObserver) {
+        mutationObserver.disconnect();
+        mutationObserver = null;
       }
     };
 
     observeSections();
 
-    // Observe newly mounted lazy sections once they replace fallbacks
-    const mutationObserver = new MutationObserver(observeSections);
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
+    if (observedReal.size < navLinks.length) {
+      const rootEl = document.getElementById("root") || document.body;
+      mutationObserver = new MutationObserver(observeSections);
+      mutationObserver.observe(rootEl, { childList: true, subtree: true });
+    }
 
     return () => {
       observer.disconnect();
-      mutationObserver.disconnect();
+      mutationObserver?.disconnect();
     };
   }, []);
 
-  // 3. Body & Lenis scroll lock + Escape key close when full-screen menu is open
+  // 3. Body & Lenis scroll lock + background inert focus trap + Escape key close
   useEffect(() => {
     if (!isMenuOpen) return undefined;
 
     lockScroll();
+
+    const backgroundLandmarks = [
+      document.getElementById("main-content"),
+      document.getElementById("contact"),
+    ].filter(Boolean);
+    for (const el of backgroundLandmarks) {
+      el.inert = true;
+    }
 
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
@@ -103,6 +123,9 @@ export default function Navbar() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
+      for (const el of backgroundLandmarks) {
+        el.inert = false;
+      }
       unlockScroll();
       window.removeEventListener("keydown", handleKeyDown);
     };

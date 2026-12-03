@@ -1,5 +1,3 @@
-import Lenis from "lenis";
-
 let lenisInstance = null;
 let lockCount = 0;
 let savedOverflow = "";
@@ -9,6 +7,7 @@ export function initSmoothScroll() {
 
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let rafId = null;
+  let cancelled = false;
 
   const stopLenis = () => {
     if (rafId !== null) {
@@ -21,8 +20,11 @@ export function initSmoothScroll() {
     }
   };
 
-  const startLenis = () => {
-    if (reducedMotionQuery.matches || lenisInstance) return;
+  const startLenis = async () => {
+    if (reducedMotionQuery.matches || lenisInstance || cancelled) return;
+
+    const { default: Lenis } = await import("lenis");
+    if (cancelled || reducedMotionQuery.matches || lenisInstance) return;
 
     lenisInstance = new Lenis({
       duration: 1.15,
@@ -56,6 +58,7 @@ export function initSmoothScroll() {
   reducedMotionQuery.addEventListener("change", handleMotionChange);
 
   return () => {
+    cancelled = true;
     reducedMotionQuery.removeEventListener("change", handleMotionChange);
     stopLenis();
   };

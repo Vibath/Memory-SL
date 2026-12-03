@@ -1,15 +1,25 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-function preloadHeroAssets() {
+function optimizeHtmlPlugin() {
   return {
-    name: "preload-hero-assets",
+    name: "optimize-html-preload-and-csp",
     transformIndexHtml: {
       order: "post",
       handler(html, ctx) {
         if (!ctx.bundle) return html;
         const base = "/";
-        const tags = [];
+        const tags = [
+          {
+            tag: "meta",
+            attrs: {
+              "http-equiv": "Content-Security-Policy",
+              content:
+                "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'",
+            },
+            injectTo: "head-prepend",
+          },
+        ];
 
         for (const fileName of Object.keys(ctx.bundle)) {
           if (/assets\/desktop-hero1-[^/]+\.webp$/.test(fileName)) {
@@ -38,6 +48,18 @@ function preloadHeroAssets() {
               },
               injectTo: "head",
             });
+          } else if (/assets\/outfit-latin-900-normal-[^/]+\.woff2$/.test(fileName)) {
+            tags.push({
+              tag: "link",
+              attrs: {
+                rel: "preload",
+                as: "font",
+                type: "font/woff2",
+                href: `${base}${fileName}`,
+                crossorigin: "",
+              },
+              injectTo: "head",
+            });
           }
         }
 
@@ -48,7 +70,7 @@ function preloadHeroAssets() {
 }
 
 export default defineConfig({
-  plugins: [react(), preloadHeroAssets()],
+  plugins: [react(), optimizeHtmlPlugin()],
   base: "/",
   build: {
     rollupOptions: {

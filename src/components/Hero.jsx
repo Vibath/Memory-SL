@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { m, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { m, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
 import { YoutubeIcon, FacebookIcon, WhatsappIcon } from "./Icons";
 import LuxuryButton from "./LuxuryButton";
 import { siteConfig } from "../data/siteConfig";
@@ -32,6 +32,8 @@ function getInitialIsMobile() {
 }
 
 export default function Hero() {
+  const heroRef = useRef(null);
+  const heroInView = useInView(heroRef, { amount: 0.05 });
   const [current, setCurrent] = useState(0);
   const [isMobile, setIsMobile] = useState(getInitialIsMobile);
   const prefersReducedMotion = useReducedMotion();
@@ -51,13 +53,14 @@ export default function Hero() {
   const activeImages = isMobile ? mobileImages : desktopImages;
   const safeIndex = current % activeImages.length;
 
-  // Advance slide every 8 seconds (resets cleanly if user selects a slide manually)
+  // Advance slide every 8 seconds only while Hero is visible in the viewport
   useEffect(() => {
+    if (!heroInView) return undefined;
     const timer = window.setTimeout(() => {
       setCurrent((prev) => (prev + 1) % activeImages.length);
     }, SLIDE_DURATION_MS);
     return () => window.clearTimeout(timer);
-  }, [activeImages.length, current]);
+  }, [activeImages.length, current, heroInView]);
 
   // Preload upcoming slide so crossfades never flash blank on slow networks
   useEffect(() => {
@@ -94,6 +97,7 @@ export default function Hero() {
   return (
     <section
       id="home"
+      ref={heroRef}
       className="relative w-full h-[100svh] min-h-[600px] bg-brand-bg overflow-hidden"
     >
       {/* BACKGROUND LAYER */}
@@ -102,7 +106,7 @@ export default function Hero() {
           <m.img
             key={`${isMobile ? "m" : "d"}-${safeIndex}`}
             src={activeImages[safeIndex]}
-            alt="Memory SL performing live on stage"
+            alt="Memory SL live music and wedding band performing on stage in Kandy, Sri Lanka"
             fetchPriority={safeIndex === 0 ? "high" : "auto"}
             loading="eager"
             decoding={safeIndex === 0 ? "sync" : "async"}
@@ -191,7 +195,7 @@ export default function Hero() {
             transition={{ duration: 0.9, delay: 0.35 }}
             className="font-sans text-gray-300 md:text-gray-400 text-xs sm:text-sm lg:text-lg font-light leading-relaxed max-w-[300px] sm:max-w-md md:max-w-xl mt-6 md:mt-8"
           >
-            Curating the soundtrack to your most extraordinary moments. A symphony of elegance, high energy, and pure live magic.
+            Sri Lanka’s premier live music band from Kandy — curating the soundtrack to weddings, corporate galas, and unforgettable nights island-wide.
           </m.p>
 
           {/* Action Buttons */}
@@ -280,7 +284,7 @@ export default function Hero() {
                     <m.span
                       key={`${isMobile ? "m" : "d"}-${safeIndex}`}
                       initial={prefersReducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
+                      animate={heroInView ? { scaleX: 1 } : undefined}
                       transition={
                         prefersReducedMotion
                           ? { duration: 0 }

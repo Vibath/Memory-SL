@@ -25,8 +25,8 @@ const Clients = lazy(loadClients);
 const Contact = lazy(loadContact);
 const BackToTop = lazy(loadBackToTop);
 
-function SectionFallback({ id }) {
-  return <div id={id} className="min-h-[40vh] bg-brand-bg" aria-hidden="true" />;
+function SectionFallback({ id, heightClass = "min-h-[600px]" }) {
+  return <div id={id} className={`${heightClass} bg-brand-bg`} aria-hidden="true" />;
 }
 
 export default function App() {
@@ -72,32 +72,32 @@ export default function App() {
               <Hero />
               <About />
 
-              <Suspense fallback={<SectionFallback id="members" />}>
+              <Suspense fallback={<SectionFallback id="members" heightClass="min-h-[760px]" />}>
                 <Members />
               </Suspense>
 
-              <Suspense fallback={<SectionFallback id="events" />}>
+              <Suspense fallback={<SectionFallback id="events" heightClass="min-h-[640px]" />}>
                 <Events />
               </Suspense>
 
-              <Suspense fallback={<SectionFallback id="wedding-packages" />}>
+              <Suspense fallback={<SectionFallback id="wedding-packages" heightClass="min-h-[420px]" />}>
                 <WeddingPackages />
               </Suspense>
 
-              <Suspense fallback={<SectionFallback id="projects" />}>
+              <Suspense fallback={<SectionFallback id="projects" heightClass="min-h-[820px]" />}>
                 <Projects />
               </Suspense>
 
-              <Suspense fallback={<SectionFallback id="soundgear" />}>
+              <Suspense fallback={<SectionFallback id="soundgear" heightClass="min-h-[680px]" />}>
                 <Soundgear />
               </Suspense>
 
-              <Suspense fallback={<SectionFallback id="clients" />}>
+              <Suspense fallback={<SectionFallback id="clients" heightClass="min-h-[340px]" />}>
                 <Clients />
               </Suspense>
             </main>
 
-            <Suspense fallback={<SectionFallback id="contact" />}>
+            <Suspense fallback={<SectionFallback id="contact" heightClass="min-h-[620px]" />}>
               <Contact />
             </Suspense>
 

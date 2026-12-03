@@ -157,15 +157,15 @@ export default function About() {
               className="font-sans text-gray-300 font-light text-sm sm:text-base md:text-lg leading-relaxed space-y-6 max-w-2xl mx-auto lg:mx-0"
             >
               <p>
-                Memory SL is Sri Lanka’s premier live music band. We specialize in creating
-                unforgettable moments through soulful music, high-end energetic performances, and a
-                passion that intimately connects with every audience.
+                Based in Kandy and performing island-wide, Memory SL is one of the premier live
+                music bands in Sri Lanka. From live music in Kandy to stages across Colombo and
+                beyond, we craft unforgettable moments through soulful vocals, high-energy
+                performances, and a passion that connects with every audience.
               </p>
               <p>
-                Whether it’s an elegant wedding reception, a massive corporate event, or an
-                exclusive private party, we curate the perfect symphony of sound and style to bring
-                your special day to life. Our commitment is to deliver an experience that resonates
-                long after the final note is played.
+                Trusted among the top wedding bands in Kandy and Sri Lanka, we also headline
+                corporate galas, concerts, and exclusive private celebrations — curating a seamless
+                symphony of sound and style that resonates long after the final note is played.
               </p>
             </m.div>
           </div>

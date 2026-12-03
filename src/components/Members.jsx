@@ -185,11 +185,11 @@ export default function Members() {
                   className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/75 to-transparent pointer-events-none z-10"
                 />
 
-                {/* Dark Frosted Editorial Backdrop (Wipes smoothly in on Hover / Tap) */}
+                {/* Dark Frosted Editorial Backdrop (backdrop-blur only active when open to avoid 7 idle GPU blur layers) */}
                 <div
                   aria-hidden="true"
-                  className={`absolute inset-0 z-10 bg-gradient-to-b from-black/85 via-black/90 to-brand-bg/95 backdrop-blur-md transition-opacity duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] pointer-events-none ${
-                    isOpen ? "opacity-100" : "opacity-0"
+                  className={`absolute inset-0 z-10 bg-gradient-to-b from-black/85 via-black/90 to-brand-bg/95 transition-opacity duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] pointer-events-none ${
+                    isOpen ? "opacity-100 backdrop-blur-md" : "opacity-0"
                   }`}
                 />
 

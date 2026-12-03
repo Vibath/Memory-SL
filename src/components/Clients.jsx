@@ -50,12 +50,16 @@ const wrap = (min, max, v) => {
   return ((((v - min) % range) + range) % range) + min;
 };
 
+function getInitialIsDesktop() {
+  if (typeof window === "undefined") return true;
+  return window.matchMedia("(min-width: 768px)").matches;
+}
+
 function useIsDesktop() {
-  const [isDesktop, setIsDesktop] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(getInitialIsDesktop);
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
-    const update = () => setIsDesktop(mq.matches);
-    update();
+    const update = (e) => setIsDesktop(e.matches);
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);
@@ -161,7 +165,15 @@ export default function Clients() {
   const sectionRef = useRef(null);
   const runningRef = useRef(false);
   const inView = useInView(sectionRef, { margin: "200px 0px" });
-  runningRef.current = inView;
+
+  useEffect(() => {
+    const syncRunning = () => {
+      runningRef.current = inView && !document.hidden;
+    };
+    syncRunning();
+    document.addEventListener("visibilitychange", syncRunning);
+    return () => document.removeEventListener("visibilitychange", syncRunning);
+  }, [inView]);
 
   const reduced = Boolean(useReducedMotion());
   const isDesktop = useIsDesktop();
@@ -211,7 +223,7 @@ export default function Clients() {
           {isDesktop ? (
             <MarqueeRow
               items={clients}
-              copies={4}
+              copies={2}
               direction={-1}
               speed={45}
               hoverFactor={hoverFactor}

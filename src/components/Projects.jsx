@@ -17,6 +17,7 @@ const projects = [
     description:
       "Memory On Street is a signature street pocket concert series fully organized by us. It’s completely free and open to anyone. Minimal setup, pure vibe — successfully held in Sahas Uyana Kandy, Prison Park, Kurunegala Lake Round, Ampara Town, and Gampola Town.",
     image: memoryStreetThumb,
+    alt: "Memory On Street free live music concert by Memory SL in Kandy, Sri Lanka",
     width: 1200,
     height: 675,
     platform: "youtube",
@@ -31,6 +32,7 @@ const projects = [
     description:
       "A fast-paced, high-quality video series of one-minute covers featuring unique visual aesthetics and tight studio production. Created exclusively for Reels and TikTok to deliver our signature sound in bite-sized, cinematic episodes.",
     image: memoryLossImage,
+    alt: "MemoryLoss Episodes short-form live music covers by Memory SL Sri Lanka",
     width: 516,
     height: 620,
     platform: "facebook",
@@ -43,6 +45,13 @@ const projects = [
 export default function Projects() {
   const [activeVideo, setActiveVideo] = useState(null);
   const closeButtonRef = useRef(null);
+  const triggerRef = useRef(null);
+  const modalRef = useRef(null);
+
+  const openVideo = (project, e) => {
+    triggerRef.current = e.currentTarget;
+    setActiveVideo(project);
+  };
 
   useEffect(() => {
     if (!activeVideo) return undefined;
@@ -51,20 +60,39 @@ export default function Projects() {
     closeButtonRef.current?.focus();
 
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setActiveVideo(null);
+      if (e.key === "Escape") {
+        setActiveVideo(null);
+        return;
+      }
+      if (e.key === "Tab" && modalRef.current) {
+        const focusables = modalRef.current.querySelectorAll(
+          'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
       unlockScroll();
       window.removeEventListener("keydown", onKeyDown);
+      triggerRef.current?.focus();
     };
   }, [activeVideo]);
 
   return (
     <section
       id="projects"
-      className="relative w-full py-14 md:py-24"
+      className="relative w-full py-14 md:py-24 cv-auto"
     >
       <div
         aria-hidden="true"
@@ -90,7 +118,7 @@ export default function Projects() {
               <div className="relative z-10 w-full aspect-video rounded overflow-hidden shadow-[0_0_40px_rgba(0,0,0,0.5)] border border-white/5 bg-zinc-900">
                 <img
                   src={project.image}
-                  alt={project.title}
+                  alt={project.alt}
                   width={project.width}
                   height={project.height}
                   loading="lazy"
@@ -129,7 +157,7 @@ export default function Projects() {
                 {project.embedPlaylistId ? (
                   <button
                     type="button"
-                    onClick={() => setActiveVideo(project)}
+                    onClick={(e) => openVideo(project, e)}
                     aria-label={`Play ${project.title} video preview`}
                     className="w-full md:w-1/2 relative group block text-left cursor-pointer"
                   >
@@ -166,7 +194,7 @@ export default function Projects() {
                       <LuxuryButton
                         variant="outlineGold"
                         size="sm"
-                        onClick={() => setActiveVideo(project)}
+                        onClick={(e) => openVideo(project, e)}
                         leftIcon={<PlayIcon className="w-4 h-4" />}
                       >
                         Play Preview
@@ -206,6 +234,7 @@ export default function Projects() {
             className="fixed inset-0 z-[150] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           >
             <m.div
+              ref={modalRef}
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
@@ -249,6 +278,8 @@ export default function Projects() {
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/videoseries?list=${activeVideo.embedPlaylistId}&autoplay=1`}
                   title={activeVideo.title}
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                   className="w-full h-full border-0"

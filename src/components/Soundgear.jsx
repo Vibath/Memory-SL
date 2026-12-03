@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { m, AnimatePresence } from "framer-motion";
+import { m } from "framer-motion";
 import { ChevronDownIcon, WhatsappIcon } from "./Icons";
 import LuxuryButton from "./LuxuryButton";
 import { siteConfig } from "../data/siteConfig";
@@ -75,7 +75,7 @@ export default function Soundgear() {
   return (
     <section
       id="soundgear"
-      className="relative w-full py-14 md:py-24 px-6"
+      className="relative w-full py-14 md:py-24 px-6 cv-auto"
     >
       <div
         aria-hidden="true"
@@ -112,10 +112,10 @@ export default function Soundgear() {
               </span>
             </h2>
             <p className="font-sans text-gray-300 font-light text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
-              Soundgear is the dedicated audio and visual infrastructure of Memory SL. Available
-              island-wide, it’s the full professional setup we trust for every performance.
-              Featuring JBL VRX arrays, Soundcraft mixing, and high-end staging, Soundgear ensures
-              every beat hits with absolute clarity and cinematic power.
+              Soundgear is the dedicated audio and visual infrastructure of Memory SL. Based in
+              Kandy and available across Sri Lanka, it’s the full professional setup we trust for
+              every live performance. Featuring JBL VRX arrays, Soundcraft mixing, and high-end
+              staging, Soundgear ensures every beat hits with absolute clarity and cinematic power.
             </p>
           </m.div>
         </div>
@@ -130,7 +130,7 @@ export default function Soundgear() {
         >
           <img
             src={soundgearPhoto}
-            alt="Memory Soundgear full stage audio and lighting setup"
+            alt="Memory Soundgear professional PA audio and stage lighting rental in Kandy and Sri Lanka"
             width="1600"
             height="900"
             loading="lazy"
@@ -172,52 +172,46 @@ export default function Soundgear() {
           </LuxuryButton>
         </div>
 
-        {/* Expanded Tech Specs Grid */}
-        <AnimatePresence>
-          {expanded && (
-            <m.div
-              id="soundgear-specs"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.45, ease: [0.19, 1, 0.22, 1] }}
-              className="overflow-hidden"
-            >
-              <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 pt-4">
-                {gearList.map((gear, index) => (
-                  <m.div
-                    key={gear.name}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: index * 0.08 }}
-                    className="group relative bg-brand-surface rounded overflow-hidden border border-white/5 hover:border-brand-gold/30 transition-colors duration-500"
-                  >
-                    <div className="w-full aspect-[4/3] overflow-hidden bg-zinc-900">
-                      <img
-                        src={gear.image}
-                        alt={gear.name}
-                        width={gear.width}
-                        height={gear.height}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover grayscale-[40%] group-hover:grayscale-0 group-hover:scale-105 transition-[transform,filter] duration-700 ease-out"
-                      />
-                    </div>
+        {/* Expanded Tech Specs Grid (smooth CSS grid-template-rows reveal without JS height reflows) */}
+        <div
+          id="soundgear-specs"
+          aria-hidden={!expanded}
+          className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] motion-reduce:transition-none ${
+            expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 pt-4">
+              {gearList.map((gear) => (
+                <div
+                  key={gear.name}
+                  className="group relative bg-brand-surface rounded overflow-hidden border border-white/5 hover:border-brand-gold/30 transition-colors duration-500"
+                >
+                  <div className="w-full aspect-[4/3] overflow-hidden bg-zinc-900">
+                    <img
+                      src={gear.image}
+                      alt={gear.name}
+                      width={gear.width}
+                      height={gear.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover grayscale-[40%] group-hover:grayscale-0 group-hover:scale-105 transition-[transform,filter] duration-700 ease-out"
+                    />
+                  </div>
 
-                    <div className="p-6 md:p-8">
-                      <h3 className="font-display text-xl font-bold text-white mb-4 leading-tight group-hover:text-brand-gold transition-colors duration-300">
-                        {gear.name}
-                      </h3>
-                      <div className="font-sans text-xs text-gray-300 font-light leading-relaxed">
-                        {gear.description}
-                      </div>
+                  <div className="p-6 md:p-8">
+                    <h3 className="font-display text-xl font-bold text-white mb-4 leading-tight group-hover:text-brand-gold transition-colors duration-300">
+                      {gear.name}
+                    </h3>
+                    <div className="font-sans text-xs text-gray-300 font-light leading-relaxed">
+                      {gear.description}
                     </div>
-                  </m.div>
-                ))}
-              </div>
-            </m.div>
-          )}
-        </AnimatePresence>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
