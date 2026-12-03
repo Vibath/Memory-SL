@@ -76,21 +76,18 @@ export default function Hero() {
       tooltip: "WATCH",
       href: siteConfig.band.youtube,
       icon: YoutubeIcon,
-      accent: false,
     },
     {
       label: "Book Memory SL on WhatsApp",
       tooltip: "BOOK",
       href: siteConfig.band.bookWhatsapp,
       icon: WhatsappIcon,
-      accent: true,
     },
     {
       label: "Follow Memory SL on Facebook",
       tooltip: "SOCIAL",
       href: siteConfig.band.facebook,
       icon: FacebookIcon,
-      accent: false,
     },
   ];
 
@@ -116,8 +113,8 @@ export default function Hero() {
             }
             animate={
               prefersReducedMotion
-                ? { opacity: 0.6 }
-                : { opacity: 0.6, scale: 1 }
+                ? { opacity: 0.8 }
+                : { opacity: 0.8, scale: 1 }
             }
             exit={{ opacity: 0 }}
             transition={
@@ -132,9 +129,23 @@ export default function Hero() {
           />
         </AnimatePresence>
 
-        {/* Directional Gradient Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/60 to-transparent z-10 hidden md:block pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/90 z-10 md:hidden pointer-events-none" />
+        {/* Directional Gradient Overlays (lighter photo overall, darker backing behind MEMORY SL. text) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-10 hidden md:block pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.72) 28%, rgba(5,5,5,0.35) 52%, rgba(5,5,5,0.06) 78%, rgba(5,5,5,0.12) 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-10 md:hidden pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(5,5,5,0.32) 0%, rgba(5,5,5,0.58) 46%, rgba(5,5,5,0.62) 68%, rgba(5,5,5,0.85) 100%)",
+          }}
+        />
       </div>
 
       {/* UNIFIED RESPONSIVE CONTENT LAYER (Single <h1>, single animation tree) */}
@@ -219,24 +230,12 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={item.label}
-              className={`group relative w-10 h-10 md:w-11 md:h-11 rounded-full flex items-center justify-center backdrop-blur-md border transition-[transform,background-color,border-color] duration-300 hover:scale-105 ${
-                item.accent
-                  ? "bg-brand-gold/10 border-brand-gold/50 hover:border-brand-gold hover:bg-brand-gold/20"
-                  : "bg-black/45 border-white/25 hover:border-white/70 hover:bg-white/10"
-              }`}
+              className="group relative w-10 h-10 md:w-11 md:h-11 rounded-full flex items-center justify-center backdrop-blur-md border bg-black/45 border-white/25 hover:border-white/70 hover:bg-white/10 transition-[transform,background-color,border-color] duration-300 hover:scale-105"
             >
-              <Icon
-                className={`w-5 h-5 md:w-[21px] md:h-[21px] transition-colors duration-300 ${
-                  item.accent
-                    ? "text-brand-gold group-hover:text-brand-goldLight"
-                    : "text-white/85 group-hover:text-white"
-                }`}
-              />
+              <Icon className="w-5 h-5 md:w-[21px] md:h-[21px] text-brand-gold group-hover:text-brand-goldLight transition-colors duration-300" />
               <span
                 aria-hidden="true"
-                className={`hidden md:block pointer-events-none absolute right-full mr-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-sans text-xs tracking-widest whitespace-nowrap ${
-                  item.accent ? "text-brand-gold" : "text-white"
-                }`}
+                className="hidden md:block pointer-events-none absolute right-full mr-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-sans text-xs tracking-widest whitespace-nowrap text-white"
               >
                 {item.tooltip}
               </span>
