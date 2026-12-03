@@ -209,9 +209,27 @@ export default function Contact() {
             href="https://www.dollyva.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 hover:text-white transition-colors duration-300"
+            className="dollyva-credit flex items-center gap-2 text-gray-400"
           >
-            Powered by <span className="font-bold text-gray-200">Dollyva</span>
+            <span>Powered by</span>
+            <span className="relative inline-flex items-baseline font-bold text-gray-200">
+              <span className="sr-only">Dollyva</span>
+              <span aria-hidden="true" className="inline-flex">
+                {"Dollyva".split("").map((char, index) => (
+                  <span
+                    key={`${char}-${index}`}
+                    className="dollyva-letter"
+                    style={{ "--i": index }}
+                  >
+                    {char}
+                  </span>
+                ))}
+              </span>
+              <span
+                aria-hidden="true"
+                className="dollyva-underline pointer-events-none absolute left-0 right-[0.1em] -bottom-1 h-[1px] bg-gradient-to-r from-brand-gold via-brand-goldLight to-brand-gold"
+              />
+            </span>
           </a>
         </div>
       </div>

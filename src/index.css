@@ -6,6 +6,7 @@
   html {
     background-color: #050505;
     color: #ffffff;
+    color-scheme: dark;
   }
 
   body {
@@ -23,8 +24,100 @@
   }
 }
 
-.text-stroke-gold {
-  -webkit-text-stroke: 2px rgba(212, 163, 115, 0.3);
+/* Custom Luxury Scrollbar (Chromium / Safari / Edge) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(212, 163, 115, 0.38) 0%,
+    rgba(230, 201, 165, 0.72) 50%,
+    rgba(212, 163, 115, 0.38) 100%
+  );
+  border-radius: 9999px;
+  border: 2px solid #050505;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #d4a373 0%, #f0d8b8 50%, #d4a373 100%);
+  border: 2px solid #050505;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #e6c9a5;
+  border: 2px solid #050505;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: #050505;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Firefox fallback (scoped so Chromium preserves ::-webkit-scrollbar) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 163, 115, 0.58) #050505;
+  }
+}
+
+/* Footer "Dollyva" staggered kinetic gold wave hover animation */
+@keyframes dollyva-letter-wave {
+  0% {
+    transform: translateY(0) scale(1);
+    color: #e5e7eb;
+    text-shadow: none;
+  }
+  45% {
+    transform: translateY(-4px) scale(1.08);
+    color: #fff3dc;
+    text-shadow: 0 0 12px rgba(230, 201, 165, 0.75);
+  }
+  100% {
+    transform: translateY(-1px) scale(1);
+    color: #d4a373;
+    text-shadow: 0 0 10px rgba(212, 163, 115, 0.4);
+  }
+}
+
+.dollyva-letter {
+  display: inline-block;
+  transition:
+    color 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.35s ease;
+}
+
+.dollyva-credit:hover .dollyva-letter,
+.dollyva-credit:focus-visible .dollyva-letter {
+  animation: dollyva-letter-wave 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i) * 38ms);
+}
+
+.dollyva-underline {
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.dollyva-credit:hover .dollyva-underline,
+.dollyva-credit:focus-visible .dollyva-underline {
+  transform: scaleX(1);
+  transform-origin: left center;
 }
 
 .ambient-glow {
@@ -55,5 +148,11 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .dollyva-credit:hover .dollyva-letter,
+  .dollyva-credit:focus-visible .dollyva-letter {
+    animation: none;
+    color: #d4a373;
   }
 }

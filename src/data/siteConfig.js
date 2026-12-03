@@ -1,13 +1,11 @@
 export const BAND_PHONE = "94773709076";
 export const SOUNDGEAR_PHONE = "94706642049";
 
-export function createWhatsAppUrl(phone, message) {
+function createWhatsAppUrl(phone, message) {
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
 export const siteConfig = {
-  brandName: "Memory SL",
-  domain: "https://www.memorysl.com",
   navLinks: [
     { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
@@ -20,7 +18,6 @@ export const siteConfig = {
   ],
   band: {
     phoneDisplay: "+94 77 370 9076",
-    whatsapp: `https://wa.me/${BAND_PHONE}`,
     bookWhatsapp: createWhatsAppUrl(
       BAND_PHONE,
       "Hi Memory SL, I'd like to inquire about booking the band for an upcoming event."
@@ -36,7 +33,6 @@ export const siteConfig = {
   },
   soundgear: {
     phoneDisplay: "+94 70 664 2049",
-    whatsapp: `https://wa.me/${SOUNDGEAR_PHONE}`,
     bookWhatsapp: createWhatsAppUrl(
       SOUNDGEAR_PHONE,
       "Hi Memory Soundgear, I'd like to inquire about sound and stage lighting rental for an event."

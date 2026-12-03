@@ -15,9 +15,6 @@ export default {
         display: ["Outfit", "sans-serif"],
         sans: ['"Clarity City"', "system-ui", "-apple-system", "sans-serif"],
       },
-      transformOrigin: {
-        center: "center",
-      },
     },
   },
   plugins: [],
