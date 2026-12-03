@@ -64,7 +64,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative w-full bg-brand-bg py-24 md:py-32 overflow-hidden"
+      className="relative w-full py-14 md:py-24"
     >
       <div
         aria-hidden="true"
@@ -78,10 +78,10 @@ export default function Projects() {
           accent="Productions."
           titleClassName="text-4xl sm:text-5xl md:text-6xl lg:text-7xl"
           breakAccentOnMobile
-          className="mb-20 md:mb-32"
+          className="mb-12 md:mb-20"
         />
 
-        <div className="flex flex-col space-y-24 md:space-y-32">
+        <div className="flex flex-col space-y-16 md:space-y-24">
           {projects.map((project, i) => {
             const isEven = i % 2 === 0;
             const PlatformIcon = project.platform === "youtube" ? YoutubeIcon : FacebookIcon;

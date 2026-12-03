@@ -58,7 +58,7 @@ export default function App() {
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
         <LazyMotion features={domAnimation} strict>
-          <div className="bg-brand-bg min-h-screen text-white selection:bg-brand-gold selection:text-black">
+          <div className="bg-brand-bg min-h-screen overflow-x-clip text-white selection:bg-brand-gold selection:text-black">
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded focus:bg-brand-gold focus:text-black focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-widest"

@@ -6,7 +6,7 @@ export default function SectionHeader({
   accent,
   accentGradient = "from-white to-white/40",
   titleClassName = "text-4xl sm:text-5xl md:text-6xl lg:text-7xl",
-  className = "mb-16 md:mb-24",
+  className = "mb-10 md:mb-16",
   breakAccentOnMobile = false,
 }) {
   return (

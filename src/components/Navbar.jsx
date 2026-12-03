@@ -230,28 +230,50 @@ export default function Navbar() {
 
         <nav
           aria-label="Primary"
-          className="grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-y-8 gap-x-20 lg:gap-x-32 relative z-10 w-full max-w-5xl px-8"
+          className="group/nav grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-y-7 gap-x-20 lg:gap-x-32 relative z-10 w-full max-w-5xl px-8"
         >
-          {navLinks.map((item, index) => (
-            <a
-              key={item.name}
-              href={item.href}
-              tabIndex={isMenuOpen ? 0 : -1}
-              onClick={(e) => handleNavClick(e, item.href)}
-              className="group relative overflow-hidden flex justify-center md:justify-start"
-            >
-              <span
-                className={`block font-display font-black text-3xl md:text-5xl lg:text-6xl transition-[transform,opacity,color] duration-700 ease-out uppercase tracking-tight ${
-                  isMenuOpen ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
-                } ${active === item.href ? "text-brand-gold" : "text-white group-hover:text-white/80"}`}
-                style={{ transitionDelay: `${index * 45}ms` }}
-              >
-                {item.name}
-              </span>
+          {navLinks.map((item, index) => {
+            const isCurrent = active === item.href;
 
-              <span className="absolute bottom-0 left-1/2 md:left-0 w-0 h-[2px] bg-brand-gold transition-[width,left] duration-500 group-hover:w-full group-hover:left-0 ease-out opacity-80" />
-            </a>
-          ))}
+            return (
+              <a
+                key={item.name}
+                href={item.href}
+                tabIndex={isMenuOpen ? 0 : -1}
+                onClick={(e) => handleNavClick(e, item.href)}
+                className="group relative flex items-center justify-center md:justify-start py-1 transition-opacity duration-300 md:group-hover/nav:opacity-25 md:hover:!opacity-100"
+              >
+                {/* Staggered Open/Close Entrance Wrapper */}
+                <span className="block overflow-hidden">
+                  <span
+                    className={`block transition-[transform,opacity] duration-700 ease-out ${
+                      isMenuOpen ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
+                    }`}
+                    style={{ transitionDelay: isMenuOpen ? `${index * 45}ms` : "0ms" }}
+                  >
+                    {/* Kinetic Vertical Slot-Roll Title */}
+                    <span className="relative block overflow-hidden font-display font-black text-3xl md:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.08]">
+                      <span
+                        className={`block transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] md:group-hover:-translate-y-full motion-reduce:transform-none ${
+                          isCurrent
+                            ? "text-brand-gold"
+                            : "text-white motion-reduce:md:group-hover:text-brand-gold"
+                        }`}
+                      >
+                        {item.name}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="hidden md:block absolute inset-0 text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-brand-goldLight translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0 motion-reduce:hidden"
+                      >
+                        {item.name}
+                      </span>
+                    </span>
+                  </span>
+                </span>
+              </a>
+            );
+          })}
         </nav>
 
         <div

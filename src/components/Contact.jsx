@@ -15,7 +15,7 @@ export default function Contact() {
   return (
     <footer
       id="contact"
-      className="relative w-full bg-brand-bg text-white pt-24 pb-8 overflow-hidden border-t border-white/5"
+      className="relative w-full text-white pt-14 md:pt-20 pb-8"
     >
       {/* Ambient Radial Glow */}
       <div
@@ -35,7 +35,7 @@ export default function Contact() {
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Eyebrow & Main CTA Header */}
-        <div className="flex flex-col items-center text-center mb-20">
+        <div className="flex flex-col items-center text-center mb-12 md:mb-20">
           <div className="flex items-center gap-4 mb-4">
             <div className="w-8 h-[2px] bg-brand-gold" />
             <span className="font-sans text-brand-gold text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase">
@@ -52,7 +52,7 @@ export default function Contact() {
         </div>
 
         {/* Two-Column Mirrored Grid */}
-        <div className="relative grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-0 mb-24">
+        <div className="relative grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-0 mb-14 md:mb-24">
           <div
             aria-hidden="true"
             className="hidden md:block absolute top-0 bottom-0 left-1/2 w-[1px] bg-white/10 -translate-x-1/2"
@@ -185,7 +185,7 @@ export default function Contact() {
         </div>
 
         {/* Media Kit Download Banner */}
-        <div className="flex justify-center mb-24">
+        <div className="flex justify-center mb-14 md:mb-24">
           <LuxuryButton
             href={siteConfig.resources.mediaKitFolder}
             variant="outlineGold"

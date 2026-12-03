@@ -193,7 +193,7 @@ export default function Events() {
   return (
     <section
       id="events"
-      className="relative w-full overflow-hidden bg-brand-bg py-24 md:py-32"
+      className="relative w-full py-14 md:py-24"
     >
       <div
         aria-hidden="true"
@@ -206,7 +206,7 @@ export default function Events() {
           title="Experiences"
           accent="We Create."
           breakAccentOnMobile
-          className="mb-12 md:mb-16"
+          className="mb-10 md:mb-16"
         />
 
         {/* Desktop */}

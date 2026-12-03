@@ -75,7 +75,7 @@ export default function Soundgear() {
   return (
     <section
       id="soundgear"
-      className="relative w-full bg-brand-bg py-24 md:py-32 px-6 overflow-hidden"
+      className="relative w-full py-14 md:py-24 px-6"
     >
       <div
         aria-hidden="true"
@@ -84,7 +84,7 @@ export default function Soundgear() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header Section */}
-        <div className="flex flex-col items-center text-center mb-12 md:mb-16">
+        <div className="flex flex-col items-center text-center mb-8 md:mb-16">
           <m.img
             initial={{ opacity: 0, scale: 0.94 }}
             whileInView={{ opacity: 1, scale: 1 }}

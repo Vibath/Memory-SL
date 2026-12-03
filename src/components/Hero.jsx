@@ -146,6 +146,11 @@ export default function Hero() {
               "linear-gradient(180deg, rgba(5,5,5,0.32) 0%, rgba(5,5,5,0.58) 46%, rgba(5,5,5,0.62) 68%, rgba(5,5,5,0.85) 100%)",
           }}
         />
+        {/* Soft bottom melt into the page canvas */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-36 z-10 bg-gradient-to-t from-brand-bg via-brand-bg/50 to-transparent pointer-events-none"
+        />
       </div>
 
       {/* UNIFIED RESPONSIVE CONTENT LAYER (Single <h1>, single animation tree) */}

@@ -15,7 +15,7 @@ export default function WeddingPackages() {
   return (
     <section
       id="wedding-packages"
-      className="relative w-full bg-brand-bg py-24 md:py-32 px-6 flex flex-col items-center justify-center overflow-hidden"
+      className="relative w-full py-14 md:py-24 px-6 flex flex-col items-center justify-center"
     >
       {/* Lightweight Ambient Radial Glow (replaces infinite blurred GPU animation) */}
       <div

@@ -128,11 +128,11 @@ export default function Members() {
   return (
     <section
       id="members"
-      className="relative bg-brand-bg py-24 md:py-32 px-6 overflow-hidden"
+      className="relative py-14 md:py-24 px-6"
     >
       <div
         aria-hidden="true"
-        className="absolute top-0 right-0 w-full h-[500px] ambient-glow-subtle pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[700px] ambient-glow-subtle pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto relative z-10">

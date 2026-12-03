@@ -177,7 +177,7 @@ export default function Clients() {
     <section
       id="clients"
       ref={sectionRef}
-      className="relative w-full overflow-hidden border-t border-white/5 bg-brand-bg py-20 md:py-28"
+      className="relative w-full py-12 md:py-20"
     >
       <div
         aria-hidden="true"
