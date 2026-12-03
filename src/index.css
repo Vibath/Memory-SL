@@ -1,113 +1,52 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
-
-@import url('[https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@200;300;400&display=swap](https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@200;300;400&display=swap)');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
 
-body {
-  font-family: 'Poppins', sans-serif;
-}
-
-html, body {
-  background-color: #050505; /* Prevents white flashes on iPhone bounce */
-  color: white;
-}
-.perspective {
-  perspective: 1000px;
-}
-
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.transform-style-preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.perspective {
-  perspective: 1000px;
-}
-
-.card-3d {
-  transform-style: preserve-3d;
-}
-
-.card-front,
-.card-back {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transition: transform 0.8s ease-in-out;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.card-back {
-  transform: rotateY(180deg);
-}
-
-.card-flip {
-  transform: rotateY(180deg);
-}
-.perspective {
-  perspective: 1000px;
-}
-
-.card-3d {
-  transform-style: preserve-3d;
-}
-
-.card-front,
-.card-back {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transition: transform 0.8s ease-in-out;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.card-back {
-  transform: rotateY(180deg);
-}
-
-.card-flip {
-  transform: rotateY(180deg);
-}
-
-/* Glow and hover effects */
-.card-hover-glow {
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.card-hover-glow:hover {
-  transform: scale(1.05) translateY(-4px);
-  box-shadow: 0 0 25px rgba(212, 163, 115, 0.5), 0 0 5px rgba(255, 255, 255, 0.2);
-}
-
-/* Pulse for Tap for Info */
-@keyframes pulseInfo {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.9;
+@layer base {
+  html {
+    background-color: #050505;
+    color: #ffffff;
   }
-  50% {
-    transform: scale(1.1);
-    opacity: 1;
+
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: "Clarity City", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #d4a373;
+    outline-offset: 3px;
   }
 }
 
-.tap-info-anim {
-  animation: pulseInfo 2s infinite;
+.text-stroke-gold {
+  -webkit-text-stroke: 2px rgba(212, 163, 115, 0.3);
 }
-.social-icon {
-  @apply text-white hover:text-[#d4a373] text-xl transition duration-300;
+
+.ambient-glow {
+  background: radial-gradient(
+    circle,
+    rgba(212, 163, 115, 0.1) 0%,
+    rgba(212, 163, 115, 0.03) 38%,
+    transparent 70%
+  );
+}
+
+.ambient-glow-subtle {
+  background: radial-gradient(
+    circle,
+    rgba(212, 163, 115, 0.06) 0%,
+    rgba(212, 163, 115, 0.015) 45%,
+    transparent 72%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

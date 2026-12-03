@@ -2,30 +2,115 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/vite.png" />
-    <link rel="apple-touch-icon" href="/vite.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#050505" />
-    
+
+    <!-- Favicons & Web Manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Display Font (Outfit; secondary font Clarity City is self-hosted via Fontsource) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Primary Meta Tags -->
-    <title>Memory SL | Premier Live Band & Entertainment in Sri Lanka</title>
-    <meta name="title" content="Memory SL | Premier Live Band & Entertainment in Sri Lanka">
-    <meta name="description" content="Sri Lanka's premier live band for weddings, corporate events, and concerts. Based in Kandy, playing across Colombo and island-wide. Premium Soundgear rental available.">
-    <meta name="keywords" content="Memory SL, live band Sri Lanka, wedding band Kandy, wedding band Colombo, corporate event band, soundgear rental, Sri Lanka live music, band, sri lanka music,wedding band, kandy band, kandy acoustic band,acoustic band,concerts kandy">
-    
+    <title>Memory SL | Premier Live Band &amp; Entertainment in Sri Lanka</title>
+    <meta name="title" content="Memory SL | Premier Live Band & Entertainment in Sri Lanka" />
+    <meta
+      name="description"
+      content="Sri Lanka's premier live band for weddings, corporate events, pubs, and concerts. Based in Kandy, performing across Colombo and island-wide. Premium Soundgear rental available."
+    />
+    <meta
+      name="keywords"
+      content="Memory SL, live band Sri Lanka, wedding band Kandy, wedding band Colombo, corporate event band, soundgear rental, Sri Lanka live music, acoustic band Kandy, concerts Sri Lanka"
+    />
+    <link rel="canonical" href="https://www.memorysl.com/" />
+
     <!-- Open Graph / Facebook / WhatsApp -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.memorysl.com/">
-    <meta property="og:title" content="Memory SL | Premier Live Band in Sri Lanka">
-    <meta property="og:description" content="Elevate your next event with Memory SL. Sri Lanka's top choice for weddings, galas, and premium live entertainment.">
-    <meta property="og:image" content="https://www.memorysl.com/hero.webp"> <!-- Uses your fast loading hero image! -->
-  
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.memorysl.com/">
-    <meta property="twitter:title" content="Memory SL | Premier Live Band in Sri Lanka">
-    <meta property="twitter:description" content="Elevate your next event with Memory SL. Sri Lanka's top choice for weddings, galas, and premium live entertainment.">
-    <meta property="twitter:image" content="https://www.memorysl.com/hero.webp">
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Memory SL" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://www.memorysl.com/" />
+    <meta property="og:title" content="Memory SL | Premier Live Band in Sri Lanka" />
+    <meta
+      property="og:description"
+      content="Elevate your next event with Memory SL. Sri Lanka's top choice for weddings, corporate galas, concerts, and premium live entertainment."
+    />
+    <meta property="og:image" content="https://www.memorysl.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Memory SL performing live on stage in Sri Lanka" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.memorysl.com/" />
+    <meta name="twitter:title" content="Memory SL | Premier Live Band in Sri Lanka" />
+    <meta
+      name="twitter:description"
+      content="Elevate your next event with Memory SL. Sri Lanka's top choice for weddings, corporate galas, and premium live entertainment."
+    />
+    <meta name="twitter:image" content="https://www.memorysl.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Memory SL performing live on stage in Sri Lanka" />
+
+    <!-- Structured Data (MusicGroup + Soundgear LocalBusiness) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "MusicGroup",
+            "@id": "https://www.memorysl.com/#band",
+            "name": "Memory SL",
+            "url": "https://www.memorysl.com/",
+            "image": "https://www.memorysl.com/og-image.jpg",
+            "description": "Sri Lanka's premier live band based in Kandy, performing island-wide for weddings, corporate galas, concerts, and nightlife venues.",
+            "genre": ["Pop", "Acoustic", "Live Band", "Contemporary"],
+            "foundingLocation": {
+              "@type": "Place",
+              "name": "Kandy, Sri Lanka"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Sri Lanka"
+            },
+            "telephone": "+94773709076",
+            "sameAs": [
+              "https://www.youtube.com/@MemorySL",
+              "https://www.facebook.com/profile.php?id=100086293732608",
+              "https://www.instagram.com/memory.sl",
+              "https://www.tiktok.com/@memoryslmusic"
+            ]
+          },
+          {
+            "@type": "LocalBusiness",
+            "@id": "https://www.memorysl.com/#soundgear",
+            "name": "Memory Soundgear",
+            "url": "https://www.memorysl.com/#soundgear",
+            "image": "https://www.memorysl.com/og-image.jpg",
+            "description": "Professional live audio, JBL VRX900 PA systems, Soundcraft mixing consoles, backline, and intelligent stage lighting rental available island-wide in Sri Lanka.",
+            "telephone": "+94706642049",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kandy",
+              "addressCountry": "LK"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Sri Lanka"
+            },
+            "sameAs": [
+              "https://www.instagram.com/memorysoundgear"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

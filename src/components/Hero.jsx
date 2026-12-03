@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FaYoutube, FaFacebookF } from "react-icons/fa";
-import { SiWhatsapp } from "react-icons/si";
+import { m, AnimatePresence, useReducedMotion } from "framer-motion";
+import { YoutubeIcon, FacebookIcon, WhatsappIcon } from "./Icons";
+import LuxuryButton from "./LuxuryButton";
+import { siteConfig } from "../data/siteConfig";
+import { scrollToTarget } from "../lib/smoothScroll";
 
-// --- DESKTOP IMAGES (Horizontal/Landscape) ---
-import dHero1 from "../images/desktop-hero1.jpg";
-import dHero2 from "../images/desktop-hero2.jpg";
-import dHero3 from "../images/desktop-hero3.jpg";
-import dHero4 from "../images/desktop-hero4.jpg";
-import dHero5 from "../images/desktop-hero5.jpg";
+// Desktop Hero Images (Landscape WebP — concert.webp shared with Events to avoid duplicate bundling)
+import dHero1 from "../images/desktop-hero1.webp";
+import dHero2 from "../images/desktop-hero2.webp";
+import dHero3 from "../images/desktop-hero3.webp";
+import dHero4 from "../images/concert.webp";
+import dHero5 from "../images/desktop-hero5.webp";
 
-// --- MOBILE IMAGES (Vertical/Portrait) ---
+// Mobile Hero Images (Portrait WebP)
 import mHero1 from "../images/mobile-hero1.webp";
 import mHero2 from "../images/mobile-hero2.webp";
 import mHero3 from "../images/mobile-hero3.webp";
@@ -22,221 +24,275 @@ import mHero8 from "../images/mobile-hero8.webp";
 
 const desktopImages = [dHero1, dHero2, dHero3, dHero4, dHero5];
 const mobileImages = [mHero1, mHero2, mHero3, mHero4, mHero5, mHero6, mHero7, mHero8];
+const SLIDE_DURATION_MS = 8000;
+
+function getInitialIsMobile() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(max-width: 767px)").matches;
+}
 
 export default function Hero() {
   const [current, setCurrent] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(getInitialIsMobile);
+  const prefersReducedMotion = useReducedMotion();
 
-  // 1. Detect screen size to serve correct images
+  // Sync breakpoint cleanly via MediaQueryList (only fires on threshold cross, never on every resize pixel)
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768); // 768px is Tailwind's 'md' breakpoint
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const onChange = (e) => {
+      setIsMobile(e.matches);
+      setCurrent(0);
     };
-    
-    checkMobile(); // Check on mount
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
+
+    mediaQuery.addEventListener("change", onChange);
+    return () => mediaQuery.removeEventListener("change", onChange);
   }, []);
 
   const activeImages = isMobile ? mobileImages : desktopImages;
+  const safeIndex = current % activeImages.length;
 
-  // 2. Smooth 8-second interval
+  // Advance slide every 8 seconds (resets cleanly if user selects a slide manually)
   useEffect(() => {
-    const interval = setInterval(() => {
+    const timer = window.setTimeout(() => {
       setCurrent((prev) => (prev + 1) % activeImages.length);
-    }, 8000);
-    return () => clearInterval(interval);
-  }, [activeImages.length]);
+    }, SLIDE_DURATION_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeImages.length, current]);
+
+  // Preload upcoming slide so crossfades never flash blank on slow networks
+  useEffect(() => {
+    const nextSrc = activeImages[(safeIndex + 1) % activeImages.length];
+    const img = new Image();
+    img.src = nextSrc;
+  }, [activeImages, safeIndex]);
 
   const scrollToAbout = () => {
-    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+    scrollToTarget("#about");
   };
 
+  const socialLinks = [
+    {
+      label: "Watch Memory SL on YouTube",
+      tooltip: "WATCH",
+      href: siteConfig.band.youtube,
+      icon: YoutubeIcon,
+      accent: false,
+    },
+    {
+      label: "Book Memory SL on WhatsApp",
+      tooltip: "BOOK",
+      href: siteConfig.band.bookWhatsapp,
+      icon: WhatsappIcon,
+      accent: true,
+    },
+    {
+      label: "Follow Memory SL on Facebook",
+      tooltip: "SOCIAL",
+      href: siteConfig.band.facebook,
+      icon: FacebookIcon,
+      accent: false,
+    },
+  ];
+
   return (
-    <>
-      <section id="home" className="relative w-full h-screen min-h-[600px] bg-[#050505] overflow-hidden selection:bg-[#d4a373] selection:text-black">
-        
-        {/* BACKGROUND LAYER */}
-        <div className="absolute inset-0 w-full h-full z-0 bg-black">
-          {/* Removed mode="popLayout" to allow smooth overlapping crossfades */}
-          <AnimatePresence>
-            <motion.img
-              key={`${isMobile ? 'm' : 'd'}-${current}`}
-              src={activeImages[current]}
-              alt="Memory SL Live"
-              fetchPriority="high" /* Forces mobile browsers to download this first */
-              loading="eager"
-              initial={{ opacity: 0, scale: 1.15 }} // Start slightly zoomed in
-              animate={{ opacity: 0.6, scale: 1 }} // End at normal scale
-              exit={{ opacity: 0 }} // Fade out perfectly to black/next image
-              transition={{
-                // Separate timing for opacity and scale
-                opacity: { duration: 2, ease: "easeInOut" }, // Smooth 2-second crossfade
-                scale: { duration: 20, ease: "linear" } // 20-second linear zoom so it NEVER stops moving during the 8s slide
-              }}
-              className="absolute w-full h-full object-cover"
-            />
-          </AnimatePresence>
-          
-          {/* Overlays */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/60 to-transparent z-10 hidden md:block" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/90 z-10 md:hidden" />
-        </div>
+    <section
+      id="home"
+      className="relative w-full h-[100svh] min-h-[600px] bg-brand-bg overflow-hidden"
+    >
+      {/* BACKGROUND LAYER */}
+      <div className="absolute inset-0 w-full h-full z-0 bg-black">
+        <AnimatePresence initial={false}>
+          <m.img
+            key={`${isMobile ? "m" : "d"}-${safeIndex}`}
+            src={activeImages[safeIndex]}
+            alt="Memory SL performing live on stage"
+            fetchPriority={safeIndex === 0 ? "high" : "auto"}
+            loading="eager"
+            decoding={safeIndex === 0 ? "sync" : "async"}
+            initial={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 1.12 }
+            }
+            animate={
+              prefersReducedMotion
+                ? { opacity: 0.6 }
+                : { opacity: 0.6, scale: 1 }
+            }
+            exit={{ opacity: 0 }}
+            transition={
+              prefersReducedMotion
+                ? { opacity: { duration: 0.6 } }
+                : {
+                    opacity: { duration: 1.8, ease: "easeInOut" },
+                    scale: { duration: 20, ease: "linear" },
+                  }
+            }
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </AnimatePresence>
 
-        {/* =========================================
-            DESKTOP VERSION (Hidden on Mobile)
-            ========================================= */}
-        <div className="hidden md:flex absolute inset-0 z-30 flex-col justify-center px-12 lg:px-24">
-          <div className="max-w-2xl lg:max-w-3xl">
-            
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1, delay: 0.2 }}
-              className="flex items-center gap-4 mb-6 cursor-default group"
-            >
-              <div className="w-12 h-[2px] bg-[#d4a373] transition-all duration-500 group-hover:bg-white group-hover:shadow-[0_0_10px_rgba(255,255,255,0.5)]" />
-              <span className="font-['Montserrat',sans-serif] text-[#d4a373] text-xs lg:text-sm font-medium tracking-[0.2em] uppercase transition-colors duration-500 group-hover:text-white">
-                Curators of Live Entertainment
-              </span>
-            </motion.div>
+        {/* Directional Gradient Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/60 to-transparent z-10 hidden md:block pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/90 z-10 md:hidden pointer-events-none" />
+      </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
-              className="font-['Outfit',sans-serif] text-7xl lg:text-9xl font-black text-white leading-[0.9] tracking-tight uppercase cursor-default transition-all duration-700 hover:drop-shadow-[0_0_35px_rgba(212,163,115,0.3)]"
-            >
-              MEMORY <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/40 transition-all duration-700 hover:to-white/80">SL.</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1.2, delay: 0.7 }}
-              className="font-['Montserrat',sans-serif] text-gray-400 text-sm lg:text-lg font-light leading-relaxed max-w-xl mt-8 cursor-default transition-colors duration-700 hover:text-white"
-            >
-              Curating the soundtrack to your most extraordinary moments. A symphony of elegance, high energy, and pure live magic.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 1 }}
-              className="mt-12 flex items-center"
-            >
-              <button
-                onClick={scrollToAbout}
-                className="group relative px-10 py-4 font-['Montserrat',sans-serif] text-xs tracking-[0.2em] uppercase text-white overflow-hidden border border-white/20 transition-all duration-700 hover:border-[#d4a373]/60 hover:bg-[#d4a373]/5"
-              >
-                <span className="relative z-10 block transition-colors duration-500 ease-out group-hover:text-[#d4a373]">
-                  Discover More
-                </span>
-                <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#d4a373] scale-x-0 origin-left transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-x-100" />
-              </button>
-            </motion.div>
-          </div>
-
-          {/* Desktop Vertical Social Sidebar */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1.5, delay: 1.2 }}
-            className="absolute right-12 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-8 items-center"
+      {/* UNIFIED RESPONSIVE CONTENT LAYER (Single <h1>, single animation tree) */}
+      <div className="relative z-30 h-full flex flex-col justify-center items-center md:items-start text-center md:text-left px-6 md:px-12 lg:px-24 pt-12 pb-32 md:py-0">
+        <div className="max-w-2xl lg:max-w-3xl flex flex-col items-center md:items-start">
+          {/* Eyebrow */}
+          <m.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="flex flex-col md:flex-row items-center gap-3 md:gap-4 mb-6 group"
           >
-            <div className="w-[1px] h-16 bg-white/20" />
-            <a href="https://youtube.com/@memorysl" target="_blank" rel="noreferrer" className="group relative p-2"><FaYoutube size={20} className="text-white/50 group-hover:text-white transition-colors duration-300" /><span className="absolute right-full mr-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-['Montserrat'] text-xs tracking-widest text-white whitespace-nowrap">WATCH</span></a>
-            <a href="https://wa.me/94773709076" target="_blank" rel="noreferrer" className="group relative p-2"><SiWhatsapp size={18} className="text-[#d4a373]/70 group-hover:text-[#d4a373] transition-colors duration-300" /><span className="absolute right-full mr-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-['Montserrat'] text-xs tracking-widest text-[#d4a373] whitespace-nowrap">BOOK</span></a>
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="group relative p-2"><FaFacebookF size={18} className="text-white/50 group-hover:text-white transition-colors duration-300" /><span className="absolute right-full mr-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-['Montserrat'] text-xs tracking-widest text-white whitespace-nowrap">SOCIAL</span></a>
-            <div className="w-[1px] h-16 bg-white/20" />
-          </motion.div>
+            <div className="hidden md:block w-12 h-[2px] bg-brand-gold transition-colors duration-500 group-hover:bg-white" />
+            <span className="font-sans text-brand-gold text-[11px] sm:text-xs lg:text-sm font-semibold md:font-medium tracking-[0.22em] uppercase transition-colors duration-500 group-hover:text-white">
+              <span className="md:hidden">Where Memories Come Alive</span>
+              <span className="hidden md:inline">Curators of Live Entertainment</span>
+            </span>
+            <div className="md:hidden w-12 h-[2px] bg-brand-gold" />
+          </m.div>
 
-          {/* Desktop Progress Bar */}
-          <motion.div 
+          {/* Single Primary H1 */}
+          <m.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1.5 }}
-            className="absolute bottom-12 left-12 lg:left-24 z-30 flex items-center"
-          >
-            <div className="w-48 h-[2px] bg-white/10 relative overflow-hidden">
-              <motion.div key={current} initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: 8, ease: "linear" }} className="absolute top-0 left-0 h-full bg-[#d4a373]" />
-            </div>
-          </motion.div>
-        </div>
-
-        {/* =========================================
-            MOBILE VERSION (Hidden on Desktop)
-            ========================================= */}
-        <div className="flex md:hidden absolute inset-0 z-30 flex-col justify-center items-center text-center px-6 pt-12 pb-24">
-          
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="flex flex-col items-center gap-3 mb-6"
-          >
-            <span className="font-['Montserrat',sans-serif] text-[#d4a373] text-[10px] sm:text-xs font-semibold tracking-[0.25em] uppercase">
-              Where Memories Come Alive
-            </span>
-            <div className="w-12 h-[2px] bg-[#d4a373]" />
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
-            className="font-['Outfit',sans-serif] text-6xl sm:text-7xl font-black text-white leading-[0.95] tracking-tight uppercase"
+            transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
+            className="font-display text-6xl sm:text-7xl md:text-7xl lg:text-9xl font-black text-white leading-[0.92] tracking-tight uppercase"
           >
             MEMORY <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-white/50">SL.</span>
-          </motion.h1>
+            <span className="text-transparent bg-clip-text bg-gradient-to-b md:bg-gradient-to-r from-white to-white/45">
+              SL.
+            </span>
+          </m.h1>
 
-          <motion.p
+          {/* Lead Copy */}
+          <m.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1.2, delay: 0.7 }}
-            className="font-['Montserrat',sans-serif] text-gray-300 text-xs sm:text-sm font-light leading-relaxed max-w-[280px] sm:max-w-sm mt-6"
+            transition={{ duration: 0.9, delay: 0.35 }}
+            className="font-sans text-gray-300 md:text-gray-400 text-xs sm:text-sm lg:text-lg font-light leading-relaxed max-w-[300px] sm:max-w-md md:max-w-xl mt-6 md:mt-8"
           >
-            Curating the soundtrack to your most extraordinary moments. A symphony of elegance and pure live magic.
-          </motion.p>
+            Curating the soundtrack to your most extraordinary moments. A symphony of elegance, high energy, and pure live magic.
+          </m.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+          {/* Action Buttons */}
+          <m.div
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1 }}
-            className="mt-8"
+            transition={{ duration: 0.8, delay: 0.45 }}
+            className="mt-8 md:mt-12 inline-grid grid-cols-1 sm:grid-cols-2 items-stretch gap-4"
           >
-            <button
+            <LuxuryButton
               onClick={scrollToAbout}
-              className="px-8 py-3.5 font-['Montserrat',sans-serif] text-[10px] sm:text-xs tracking-[0.2em] uppercase text-white border border-white/20 bg-black/20 backdrop-blur-sm active:bg-[#d4a373]/20 transition-colors"
+              variant="outline"
+              size="md"
+              className="w-full min-h-[50px] md:min-h-[54px] whitespace-nowrap"
             >
               Discover More
-            </button>
-          </motion.div>
+            </LuxuryButton>
 
-          {/* Mobile Bottom Bar: Socials + Progress */}
-          <div className="absolute bottom-8 w-full px-8 flex flex-col items-center gap-6 z-30">
-            {/* Mobile Socials */}
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1.5, delay: 1.2 }}
-              className="flex items-center gap-8"
+            <LuxuryButton
+              href={siteConfig.band.bookWhatsapp}
+              variant="solid"
+              size="md"
+              leftIcon={<WhatsappIcon className="w-4 h-4" />}
+              className="w-full min-h-[50px] md:min-h-[54px] whitespace-nowrap"
             >
-              <a href="https://youtube.com/@memorysl" className="text-white/70 hover:text-white transition-colors"><FaYoutube size={22} /></a>
-              <a href="https://wa.me/94773709076" className="text-[#d4a373] hover:text-[#d4a373]/70 transition-colors"><SiWhatsapp size={20} /></a>
-              <a href="https://facebook.com" className="text-white/70 hover:text-white transition-colors"><FaFacebookF size={20} /></a>
-            </motion.div>
-
-            {/* Mobile Progress Bar */}
-            <div className="w-full max-w-[200px] h-[2px] bg-white/20 relative overflow-hidden">
-              <motion.div key={current} initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: 8, ease: "linear" }} className="absolute top-0 left-0 h-full bg-[#d4a373]" />
-            </div>
-          </div>
+              Book Your Event
+            </LuxuryButton>
+          </m.div>
         </div>
+      </div>
 
-      </section>
-    </>
+      {/* SOCIAL SIDEBAR (Desktop right rail / Mobile bottom row) */}
+      <div className="absolute bottom-16 md:bottom-auto left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-12 md:top-1/2 md:-translate-y-1/2 z-30 flex md:flex-col gap-4 items-center">
+        <div className="hidden md:block w-[1px] h-14 bg-white/20" aria-hidden="true" />
+        {socialLinks.map((item) => {
+          const Icon = item.icon;
+          return (
+            <a
+              key={item.tooltip}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={item.label}
+              className={`group relative w-10 h-10 md:w-11 md:h-11 rounded-full flex items-center justify-center backdrop-blur-md border transition-[transform,background-color,border-color] duration-300 hover:scale-105 ${
+                item.accent
+                  ? "bg-brand-gold/10 border-brand-gold/50 hover:border-brand-gold hover:bg-brand-gold/20"
+                  : "bg-black/45 border-white/25 hover:border-white/70 hover:bg-white/10"
+              }`}
+            >
+              <Icon
+                className={`w-5 h-5 md:w-[21px] md:h-[21px] transition-colors duration-300 ${
+                  item.accent
+                    ? "text-brand-gold group-hover:text-brand-goldLight"
+                    : "text-white/85 group-hover:text-white"
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`hidden md:block pointer-events-none absolute right-full mr-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-sans text-xs tracking-widest whitespace-nowrap ${
+                  item.accent ? "text-brand-gold" : "text-white"
+                }`}
+              >
+                {item.tooltip}
+              </span>
+            </a>
+          );
+        })}
+        <div className="hidden md:block w-[1px] h-14 bg-white/20" aria-hidden="true" />
+      </div>
+
+      {/* CENTERED GUITAR-STRING & FRET INLAY SLIDE INDICATOR */}
+      <div
+        role="tablist"
+        aria-label="Hero slideshow controls"
+        className="absolute bottom-5 md:bottom-10 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center px-6"
+      >
+        {/* Fine Guitar String Line */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent"
+        />
+
+        <div className="relative z-10 flex items-center gap-3.5 sm:gap-4">
+          {activeImages.map((_, i) => {
+            const isActive = i === safeIndex;
+            return (
+              <button
+                key={`${isMobile ? "m" : "d"}-dot-${i}`}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Show slide ${i + 1} of ${activeImages.length}`}
+                onClick={() => setCurrent(i)}
+                className="group py-2 px-0.5 flex items-center justify-center focus-visible:outline-brand-gold"
+              >
+                {isActive ? (
+                  <span className="relative block w-10 h-[3px] bg-white/25 overflow-hidden">
+                    <m.span
+                      key={`${isMobile ? "m" : "d"}-${safeIndex}`}
+                      initial={prefersReducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { duration: SLIDE_DURATION_MS / 1000, ease: "linear" }
+                      }
+                      className="absolute inset-0 bg-brand-gold origin-left"
+                    />
+                  </span>
+                ) : (
+                  <span className="block w-2 h-2 rotate-45 border border-white/45 bg-brand-bg transition-[border-color,background-color,transform] duration-300 group-hover:border-brand-gold group-hover:bg-brand-gold/30 group-hover:scale-125" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }

@@ -1,45 +1,52 @@
 # Memory SL Official Website
 
-This repository contains the **official promotional website for Memory SL**, a popular music band based in Kandy, Sri Lanka. The website was designed and developed as a **modern, mobile-first React application** to showcase the band’s events, projects, and soundgear setup.
+Official website for **Memory SL**, a premier live music band based in Kandy, Sri Lanka, performing island-wide for weddings, corporate events, concerts, and nightlife venues — alongside **Memory Soundgear** professional audio & lighting infrastructure.
 
 ---
 
-## 🖥️ Live Demo
+## Live Website
 
-Check out the live site here: (https://vibath.github.io/Memory-SL/)
-
----
-
-## 🎯 Features
-
-- Fully **responsive design** optimized for mobile and desktop.
-- **Interactive hero section** 
-- **Events section** covering weddings, concerts, corporate events, and NYE parties.
-- **Projects section** including "Memory on Street" and "Memoryloss Episodes" with descriptions and media.
-- **Band members section** with photos and short bios.
-- **Soundgear section** featuring Memory SL’s sound equipment setup.
-- **Contact section** with modern footer, social media links, and downloadable promotional resources.
-- Smooth **animations using Framer Motion**.
-- Clean, modern, and professional aesthetic.
+[https://www.memorysl.com](https://www.memorysl.com)
 
 ---
 
-## 🛠️ Tech Stack
+## Features
 
-- **Frontend:** React.js, Tailwind CSS, Framer Motion
-- **Media & Assets:** Optimized images and video content
+- **Responsive mobile-first design** with art-directed desktop & mobile hero imagery and preloaded LCP assets
+- **Optimized media pipeline** using compressed WebP assets and native lazy loading
+- **Band Members, Events, Wedding Packages, Original Productions, Soundgear, Clients & Contact** sections
+- **Click-to-load YouTube preview modal** for *Memory On Street*
+- **Direct WhatsApp booking CTAs** with pre-filled event inquiry messages
+- **Accessible, reduced-motion-friendly animations** powered by Framer Motion (`LazyMotion`)
+- **SEO & Social Ready** with Open Graph/Twitter cards, JSON-LD `MusicGroup` / `LocalBusiness` structured data, sitemap, and web manifest
 
 ---
 
-🎨 Design & Development
+## Tech Stack
 
-Designed & developed by: Vibath Jayasundara
+- **Frontend:** React 19, Vite 7, Tailwind CSS 3, Framer Motion (`LazyMotion`)
+- **Deployment:** Automated GitHub Actions workflow to GitHub Pages (`www.memorysl.com`)
 
-Client: Memory SL Music Band
+---
 
-The project was crafted to provide a modern, interactive, and fully responsive experience for fans and potential clients of Memory SL.
+## Local Development
 
-📄 License
+```bash
+npm install
+npm run dev      # Start dev server
+npm run lint     # Run ESLint
+npm run build    # Build production bundle to dist/
+npm run preview  # Preview production build locally
+```
 
- All rights reserved to Memory SL for the content.
+### Media Asset Guidelines
+- Store all site photography as **WebP** sized to max `2x` display dimensions (`<= 1600px` hero, `<= 1200px` cards, `<= 720px` portraits, `<= 320px` logos).
+- Avoid committing raw `.mp4` videos or multi-megabyte camera originals to git.
 
+---
+
+## Credits
+
+- **Client:** Memory SL Music Band
+- **Powered by:** Dollyva
+- **License:** All rights reserved to Memory SL for media and content.

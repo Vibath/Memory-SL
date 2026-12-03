@@ -1,166 +1,233 @@
-import { motion } from "framer-motion";
-import weddingImg from '../images/wedding.jpg';
-import concertImg from '../images/concert.jpg';
-import nyeImg from '../images/nye.jpg';
-import corporateImg from '../images/corporate.JPG';
-import pubImg from '../images/pub.jpg'; // <-- ADD THIS IMPORT AND ADD THE IMAGE TO YOUR FOLDER
+import { useState } from "react";
+import SectionHeader from "./SectionHeader";
 
-const events = [
+import weddingImg from "../images/wedding.webp";
+import concertImg from "../images/concert.webp";
+import nyeImg from "../images/nye.webp";
+import corporateImg from "../images/corporate.webp";
+import pubImg from "../images/pub.webp";
+
+const EVENTS = [
   {
     id: "01",
     title: "Weddings",
     subtitle: "The Perfect Soundtrack",
+    highlights: ["Kandy", "Colombo", "Kurunegala", "Kegalle", "Southern Region"],
     description:
       "One of the most successful wedding bands in Kandy, Memory SL has built a highly trusted client base extending across Colombo, Kurunegala, Kegalle, and the Southern region. With a perfect blend of emotion, high energy, and pure elegance, we turn your special day into an unforgettable celebration filled with joy and lifelong memories.",
     image: weddingImg,
+    width: 1200,
+    height: 821,
   },
   {
     id: "02",
     title: "Concerts & Festivals",
     subtitle: "High-Voltage Arenas",
+    highlights: ["Outdoor Stages", "Major Festivals", "Food Fairs"],
     description:
       "From massive outdoor stages to intimate indoor venues, Memory SL delivers high-octane live performances that captivate audiences. We have powered major festivals, food fairs, and large-scale concerts with electrifying sets that keep the crowd engaged and moving from the very first beat to the final encore.",
     image: concertImg,
+    width: 1600,
+    height: 1064,
   },
   {
     id: "03",
     title: "Festive Galas & NYE",
     subtitle: "Iconic Celebrations",
+    highlights: ["Cinnamon Citadel Kandy", "Christmas Eve", "New Year’s Eve"],
     description:
-      "Memory SL has become the signature sound for elite seasonal celebrations. For consecutive years (2024 and 2025), we have headlined the spectacular Christmas Eve and New Year’s Eve galas at the highly prestigious Cinnamon Citadel Kandy. We deliver premium, curated live entertainment that perfectly matches the grandeur and luxury of these iconic nights.",
+      "Memory SL has become the signature sound for elite seasonal celebrations. For consecutive festive seasons, we have headlined the spectacular Christmas Eve and New Year’s Eve galas at the prestigious Cinnamon Citadel Kandy. We deliver premium, curated live entertainment that matches the grandeur and luxury of these iconic nights.",
     image: nyeImg,
+    width: 1200,
+    height: 800,
   },
   {
     id: "04",
     title: "Corporate Events",
     subtitle: "Professional Excellence",
+    highlights: ["Daraz", "MAS Holdings", "Annual Galas"],
     description:
       "A trusted name in the corporate entertainment space, Memory SL frequently headlines annual galas and large-scale corporate events for leading brands, including Daraz and MAS Holdings. Our performances are meticulously tailored to reflect professionalism, corporate brand identity, and exceptional production value.",
     image: corporateImg,
+    width: 1200,
+    height: 900,
   },
   {
     id: "05",
     title: "Pubs & Lounges",
     subtitle: "The Colombo Nightlife",
+    highlights: ["Port View Restaurant", "The Joint Pub", "Colombo Residencies"],
     description:
-      "Memory SL brings an electrifying yet intimate vibe to some of Colombo's most famous nightlife spots. You can catch our recent live sets at premier venues like Portview Restaurant and The Joint Pub. As we continue to expand our footprint in the city's live music scene, we are actively looking to bring our signature sound to more elite pubs, lounges, and residencies.",
-    image: pubImg, // <-- NEW IMAGE HERE
+      "Memory SL brings an electrifying yet intimate vibe to some of Colombo's most famous nightlife spots. You can catch our recent live sets at premier venues like Port View Restaurant and The Joint Pub. As we continue to expand our footprint in the city's live music scene, we bring our signature sound to elite pubs, lounges, and residencies.",
+    image: pubImg,
+    width: 1200,
+    height: 800,
   },
 ];
 
-export default function Events() {
+function Highlights({ items }) {
   return (
-    <section id="events" className="relative w-full bg-[#050505] py-24 md:py-32 overflow-hidden">
-      
-      {/* Background Ambient Glow */}
-      <div className="absolute top-1/2 left-0 w-full h-[600px] bg-gradient-to-r from-[#d4a373]/5 via-transparent to-[#d4a373]/5 blur-[120px] pointer-events-none" />
+    <ul className="flex flex-wrap gap-x-5 gap-y-1.5">
+      {items.map((item) => (
+        <li key={item} className="font-sans text-sm text-brand-gold">
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-20 md:mb-32">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="flex items-center gap-4 mb-4"
-          >
-            <div className="w-8 h-[2px] bg-[#d4a373]" />
-            <span className="font-['Montserrat',sans-serif] text-[#d4a373] text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase">
-              What We Do
-            </span>
-            <div className="w-8 h-[2px] bg-[#d4a373]" />
-          </motion.div>
+// Desktop: five photographs side by side. The one you point at opens up.
+function Panel({ event, isActive, onSelect }) {
+  return (
+    <li
+      className={`relative min-w-0 basis-0 overflow-hidden border-r border-black/60 last:border-r-0 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] motion-reduce:transition-none ${
+        isActive ? "grow-[6]" : "grow-[1]"
+      }`}
+      onMouseEnter={() => onSelect(event.id)}
+    >
+      <img
+        src={event.image}
+        alt={`${event.title}: Memory SL live performance`}
+        width={event.width}
+        height={event.height}
+        loading="lazy"
+        decoding="async"
+        className={`absolute inset-0 h-full w-full object-cover transition-[filter,transform] duration-700 motion-reduce:transition-none ${
+          isActive
+            ? "scale-100 brightness-100"
+            : "scale-105 brightness-[0.45] grayscale-[0.4]"
+        }`}
+      />
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="font-['Outfit',sans-serif] text-5xl md:text-6xl lg:text-7xl font-black text-white uppercase tracking-tight"
-          >
-            Experiences <br className="md:hidden" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/40">We Create.</span>
-          </motion.h2>
+      {/* Shade so the text always reads */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent transition-opacity duration-700 ${
+          isActive ? "opacity-100" : "opacity-60"
+        }`}
+      />
+
+      {/* Whole panel is one button, so keyboard and screen readers get it too */}
+      <button
+        type="button"
+        aria-expanded={isActive}
+        aria-label={event.title}
+        onClick={() => onSelect(event.id)}
+        onFocus={() => onSelect(event.id)}
+        className="absolute inset-0 z-10 h-full w-full cursor-pointer focus-visible:outline-offset-[-3px]"
+      />
+
+      {/* Collapsed: the name, running up the side */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute bottom-7 left-1/2 -translate-x-1/2 rotate-180 font-display text-xl font-semibold text-white whitespace-nowrap [writing-mode:vertical-rl] transition-opacity duration-300 ${
+          isActive ? "opacity-0" : "opacity-90 delay-300"
+        }`}
+      >
+        {event.title}
+      </span>
+
+      {/* Open: fixed width, so the text never re-wraps while the panel moves */}
+      <div
+        className={`pointer-events-none absolute bottom-0 left-0 z-20 w-[26rem] xl:w-[31rem] p-8 xl:p-10 transition-[opacity,transform] duration-500 motion-reduce:transition-none ${
+          isActive
+            ? "translate-y-0 opacity-100 delay-300"
+            : "translate-y-3 opacity-0"
+        }`}
+      >
+        <span className="mb-4 block h-px w-12 bg-brand-gold" aria-hidden="true" />
+        <p className="font-sans text-sm italic text-brand-gold">
+          {event.subtitle}
+        </p>
+        <h3 className="mt-1 font-display text-4xl xl:text-5xl font-bold leading-[1.05] text-white">
+          {event.title}
+        </h3>
+        <p className="mt-4 font-sans text-sm font-light leading-relaxed text-gray-200">
+          {event.description}
+        </p>
+        <div className="mt-5">
+          <Highlights items={event.highlights} />
         </div>
-
-        {/* Events Feed */}
-        <div className="flex flex-col space-y-24 md:space-y-40">
-          {events.map((event, index) => {
-            const isEven = index % 2 === 0;
-            return (
-              <motion.div
-                key={event.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.8 }}
-                className={`flex flex-col gap-10 md:gap-16 lg:gap-24 items-center ${
-                  isEven ? "md:flex-row" : "md:flex-row-reverse"
-                }`}
-              >
-                
-                {/* Image Block */}
-                <div className="w-full md:w-1/2 relative group">
-                  {/* Decorative Number Behind Image (Desktop only) */}
-                  <div className={`absolute -top-10 md:-top-16 ${isEven ? "-left-6 md:-left-12" : "-right-6 md:-right-12"} z-0 select-none opacity-20 hidden sm:block`}>
-                    <span className="font-['Outfit',sans-serif] font-black text-8xl md:text-[10rem] text-transparent text-stroke-gold">
-                      {event.id}
-                    </span>
-                  </div>
-
-                  {/* The Image Container */}
-                  <div className="relative z-10 w-full aspect-[4/3] md:aspect-video rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(0,0,0,0.5)] border border-white/5 bg-zinc-900">
-                    <motion.img
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                      src={event.image}
-                      alt={event.title}
-                      className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
-                    />
-                    {/* Inner Shadow to blend the edges */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/80 via-transparent to-transparent pointer-events-none" />
-                  </div>
-                </div>
-
-                {/* Text Block */}
-                <div className="w-full md:w-1/2 flex flex-col justify-center">
-                  
-                  {/* Mobile-only numerical indicator */}
-                  <span className="font-['Outfit',sans-serif] font-black text-5xl text-white/10 mb-2 sm:hidden block">
-                    {event.id}
-                  </span>
-
-                  <h4 className="font-['Montserrat',sans-serif] text-[#d4a373] text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase mb-3 md:mb-4">
-                    {event.subtitle}
-                  </h4>
-                  
-                  <h3 className="font-['Outfit',sans-serif] text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 uppercase tracking-wide">
-                    {event.title}
-                  </h3>
-                  
-                  <p className="font-['Montserrat',sans-serif] text-gray-400 font-light text-sm sm:text-base leading-relaxed max-w-lg">
-                    {event.description}
-                  </p>
-                  
-                  {/* Small decorative line under text */}
-                  <div className="w-12 h-[1px] bg-white/20 mt-8" />
-                </div>
-
-              </motion.div>
-            );
-          })}
-        </div>
-        
       </div>
+    </li>
+  );
+}
 
-      {/* Global Style for the text stroke effect used on the numbers */}
-      <style dangerouslySetInnerHTML={{__html: `
-        .text-stroke-gold {
-          -webkit-text-stroke: 2px rgba(212, 163, 115, 0.3);
-        }
-      `}} />
+// Mobile and tablet: simple stacked cards.
+function Card({ event }) {
+  return (
+    <li>
+      <div className="aspect-[16/10] w-full overflow-hidden bg-zinc-950">
+        <img
+          src={event.image}
+          alt={`${event.title}: Memory SL live performance`}
+          width={event.width}
+          height={event.height}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
+      </div>
+      <div className="mt-5 border-l border-brand-gold pl-5">
+        <p className="font-sans text-sm italic text-brand-gold">
+          {event.subtitle}
+        </p>
+        <h3 className="mt-1 font-display text-3xl font-bold leading-tight text-white">
+          {event.title}
+        </h3>
+        <p className="mt-3 font-sans text-sm font-light leading-relaxed text-gray-300 sm:text-base">
+          {event.description}
+        </p>
+        <div className="mt-4">
+          <Highlights items={event.highlights} />
+        </div>
+      </div>
+    </li>
+  );
+}
+
+export default function Events() {
+  const [activeId, setActiveId] = useState(EVENTS[0].id);
+
+  return (
+    <section
+      id="events"
+      className="relative w-full overflow-hidden bg-brand-bg py-24 md:py-32"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[560px] w-[960px] -translate-x-1/2 -translate-y-1/2 ambient-glow-subtle"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-12">
+        <SectionHeader
+          eyebrow="What We Do"
+          title="Experiences"
+          accent="We Create."
+          breakAccentOnMobile
+          className="mb-12 md:mb-16"
+        />
+
+        {/* Desktop */}
+        <ul className="hidden h-[34rem] xl:h-[38rem] w-full lg:flex">
+          {EVENTS.map((event) => (
+            <Panel
+              key={event.id}
+              event={event}
+              isActive={activeId === event.id}
+              onSelect={setActiveId}
+            />
+          ))}
+        </ul>
+
+        {/* Mobile & tablet */}
+        <ul className="mx-auto max-w-2xl space-y-14 lg:hidden">
+          {EVENTS.map((event) => (
+            <Card key={event.id} event={event} />
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
