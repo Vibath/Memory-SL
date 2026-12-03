@@ -190,7 +190,7 @@ export default function Clients() {
           title="Trusted"
           accent="By."
           accentGradient="from-brand-gold to-brand-goldLight"
-          titleClassName="text-3xl sm:text-4xl md:text-5xl"
+          titleClassName="text-4xl md:text-5xl"
           className="mb-10 md:mb-14"
         />
       </div>

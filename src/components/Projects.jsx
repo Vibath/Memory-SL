@@ -76,6 +76,7 @@ export default function Projects() {
           eyebrow="Digital & Live"
           title="Original"
           accent="Productions."
+          titleClassName="text-4xl sm:text-5xl md:text-6xl lg:text-7xl"
           breakAccentOnMobile
           className="mb-20 md:mb-32"
         />

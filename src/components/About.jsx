@@ -23,20 +23,21 @@ export default function About() {
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Top Section: Split Editorial Layout */}
-        <div className="flex flex-col lg:flex-row justify-between items-start gap-12 lg:gap-20">
+        <div className="flex flex-col lg:flex-row justify-between items-center lg:items-start text-center lg:text-left gap-12 lg:gap-20">
           {/* Left Side: Eyebrow & Title */}
-          <div className="w-full lg:w-5/12">
+          <div className="w-full lg:w-5/12 flex flex-col items-center lg:items-start">
             <m.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7 }}
-              className="flex items-center gap-4 mb-6"
+              className="flex items-center justify-center lg:justify-start gap-4 mb-6"
             >
-              <div className="w-12 h-[2px] bg-brand-gold" />
+              <div className="w-8 lg:w-12 h-[2px] bg-brand-gold" />
               <span className="font-sans text-brand-gold text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase">
                 The Legacy
               </span>
+              <div className="w-8 h-[2px] bg-brand-gold lg:hidden" />
             </m.div>
 
             <m.h2
@@ -44,7 +45,7 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, delay: 0.15 }}
-              className="font-display text-5xl sm:text-6xl md:text-7xl font-black text-white uppercase leading-[0.95] tracking-tight"
+              className="font-display text-4xl sm:text-5xl md:text-7xl font-black text-white uppercase leading-[0.95] tracking-tight"
             >
               Elevating <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/30">
@@ -54,13 +55,13 @@ export default function About() {
           </div>
 
           {/* Right Side: Description */}
-          <div className="w-full lg:w-7/12 flex flex-col justify-end lg:pt-16">
+          <div className="w-full lg:w-7/12 flex flex-col justify-end items-center lg:items-start lg:pt-16">
             <m.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, delay: 0.25 }}
-              className="font-sans text-gray-300 font-light text-sm sm:text-base md:text-lg leading-relaxed space-y-6 max-w-2xl"
+              className="font-sans text-gray-300 font-light text-sm sm:text-base md:text-lg leading-relaxed space-y-6 max-w-2xl mx-auto lg:mx-0"
             >
               <p>
                 Memory SL is Sri Lanka’s premier live music band. We specialize in creating
